@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Indices zero and one are handled by their own equations. The next index is handled by the recurrence with parameter zero.",
+      "clause": "sequence-domain-and-initial-values",
+      "conclusion": "The first two Lean equations give exactly the two initial values stated in the manuscript and in the heading of the OEIS entry.",
+      "definitions": "The function has natural input and output, including zero, and its first two equations assign one at index zero and zero at index one.",
+      "dependencies": "The source heading gives both initial values and the offset confirms index zero. The Lean definition uses the natural number type.",
+      "hypotheses": "The initial equations hold independently of the modulus and index congruence assumptions in the later theorem.",
+      "nonvacuity": "Both initial values are actual values of the specified sequence. The domain contains zero and one, so both equations apply.",
+      "quantifiers": "The sequence is fixed by its definition, with every natural number available as an index and with two unconditional initial cases.",
+      "scope_and_credit": "These equations identify the OEIS sequence used in Harry Richman’s conjecture. They belong to the sequence definition in the entry heading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At recurrence parameter zero the branch defines the term at index two using the two specified initial values.",
+      "clause": "sequence-recurrence",
+      "conclusion": "The Lean branch multiplies the sum of the immediately preceding terms by twice the successor of the recurrence parameter, as in the manuscript.",
+      "definitions": "Subtracting two from the output index in the entry’s recurrence makes the factor twice the successor of the new parameter. The two inputs are still the immediately preceding terms.",
+      "dependencies": "Together with the initial equations, natural number addition and multiplication define the entire sequence used by the target.",
+      "hypotheses": "The recurrence applies as soon as its output index reaches two. Both preceding indices are in the natural number domain.",
+      "nonvacuity": "The recurrence has a valid parameter at zero and supplies a value at every subsequent index from terms at smaller indices.",
+      "quantifiers": "The parameter in the recurrence ranges over every natural number. Each index from two onward corresponds to one such parameter.",
+      "scope_and_credit": "The recurrence is taken from the OEIS entry heading. It fixes the full sequence in Richman’s conjecture, with no restriction on the size of the indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one is admitted and modulus zero is excluded by oddness. Either index may be zero and equal indices are admitted.",
+      "clause": "modulus-and-index-congruence",
+      "conclusion": "The implication requires the signed congruence whenever the stated premises hold, in the direction of Richman’s original conditional.",
+      "definitions": "The natural congruence premise compares the remainders of the two indices on division by the same modulus used in the conclusion.",
+      "dependencies": "Mathlib supplies natural oddness and natural congruence. The same natural modulus is cast to an integer for the conclusion.",
+      "hypotheses": "An odd natural number is positive. Thus the oddness premise captures precisely the positive odd moduli and the next premise requires congruence of the indices.",
+      "nonvacuity": "Modulus three with indices zero and three satisfies both premises and exhibits an admitted pair of distinct indices.",
+      "quantifiers": "Lean universally quantifies the modulus and both indices over the natural numbers, then applies the oddness and congruence premises.",
+      "scope_and_credit": "Richman’s conjecture specifies odd moduli and congruent indices. The archive records the positive modulus convention for that statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent at index zero gives a positive sign, and the term at index one is zero. At modulus one all integer residues agree.",
+      "clause": "signed-integer-congruence",
+      "conclusion": "The consequent asserts equality of the residues of the two signed integer values. Each exponent matches the index of the term it multiplies.",
+      "definitions": "The sequence values are cast to integers, then multiplied by negative one raised to the corresponding natural index. Thus even indices keep the sign and odd indices reverse it.",
+      "dependencies": "The target uses the fixed natural sequence and Mathlib integer exponentiation and congruence. The fixed upstream result supplies a proof for this full consequent under the premises.",
+      "hypotheses": "The integer congruence uses the same modulus as the natural congruence premise and requires only the stated oddness and index congruence.",
+      "nonvacuity": "At modulus three and indices zero and three, the signed terms are one and negative eight, which give the same residue.",
+      "quantifiers": "The consequent applies to every pair of natural indices meeting the premises for each odd natural modulus.",
+      "scope_and_credit": "This is the conclusion of Richman’s dated OEIS conjecture. The fixed Trureturing result proves its positive direction for every admissible modulus and pair of indices.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9c26ea95c490ff7de1eebca760d58d76ebe9fe330690d0e0866782055cc59a80",
+  "repository": "lean4human/L4H-20261210-164609-3EF1-RichmanA053871SignedCongruence",
+  "reviewer_operation": "site-review-S5zf-2xiFj-sCDHkyn9KaQzxlF3IuG99DFIy4Cj_qLs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS entry heading and offset supply the full sequence definition. Its dated conjecture gives exactly one implication from congruence of nonnegative indices under an odd modulus to integer congruence of the signed terms under the same modulus. The audited clauses cover that definition, both premises and the entire consequent. The separate dated conjecture on the generating function belongs to Gladkovskii and has its own problem registration.",
+  "source_digest": "6eef2eac442ebad31710c63eaca62bc44377fa43376782d39d697601a3356301",
+  "target_id": "proposition"
+}

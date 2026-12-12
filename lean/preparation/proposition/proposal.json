@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a\\colon\\mathbb{N}_0\\to\\mathbb{N}_0$ be the deranged matching sequence OEIS A053871, with $a(0)=1$, $a(1)=0$",
+      "id": "sequence-domain-and-initial-values",
+      "lean_fragment": "def a053871 : ℕ → ℕ\n  | 0 => 1\n  | 1 => 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(k+2)=2(k+1)\\bigl(a(k+1)+a(k)\\bigr)$ for every $k\\ge 0$",
+      "id": "sequence-recurrence",
+      "lean_fragment": "  | n + 2 => 2 * (n + 1) * (a053871 (n + 1) + a053871 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive odd integer $q$ and all nonnegative integers $m,n$ with $m\\equiv n\\pmod q$",
+      "id": "modulus-and-index-congruence",
+      "lean_fragment": "  ∀ q m n : ℕ, Odd q → m ≡ n [MOD q] →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the following congruence holds in the integers.\n\n$$(-1)^m a(m)\\equiv (-1)^n a(n)\\pmod q.$$",
+      "id": "signed-integer-congruence",
+      "lean_fragment": "    (-1 : ℤ) ^ m * (a053871 m : ℤ) ≡ (-1 : ℤ) ^ n * (a053871 n : ℤ) [ZMOD q]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3e3c348c217c6801cf168650b382ae8bc2566b3f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the sequence from its two initial values and recurrence, and expresses the full conjecture as integer congruence of the signed terms for every pair of congruent nonnegative indices and every positive odd modulus.",
+      "credit": "Harry Richman proposed the conjecture in the Online Encyclopedia of Integer Sequences on 29 August 2023. Ahaan Kallat identifies Theorem 59 of his paper as a proof in his dated encyclopedia comment. Trureturing supplies the fixed Lean proof of the conjecture.",
+      "motivation": "Give each deranged matching number a positive sign at an even index and a negative sign at an odd index. Richman asked whether, for every positive odd modulus, the residue of this signed value is determined by the residue of its index.",
+      "statement": "Let $a\\colon\\mathbb{N}_0\\to\\mathbb{N}_0$ be the deranged matching sequence OEIS A053871, with $a(0)=1$, $a(1)=0$, and $a(k+2)=2(k+1)\\bigl(a(k+1)+a(k)\\bigr)$ for every $k\\ge 0$. Prove that, for every positive odd integer $q$ and all nonnegative integers $m,n$ with $m\\equiv n\\pmod q$, the following congruence holds in the integers.\n\n$$(-1)^m a(m)\\equiv (-1)^n a(n)\\pmod q.$$",
+      "title": "Richman’s signed congruence conjecture for deranged matching numbers"
+    },
+    "zh": {
+      "contribution": "Lean 目标以两个初值和递推关系定义错排匹配数列，并以整数同余表述完整猜想，覆盖每个正奇模数以及每对在该模数下同余的非负整数下标。",
+      "credit": "Harry Richman 于二零二三年八月二十九日在整数数列在线百科全书中提出猜想。Ahaan Kallat 在该条目的署名评论中指出，他论文的定理五十九证明了这一猜想。Trureturing 提供了固定版本的 Lean 证明。",
+      "motivation": "对错排匹配数列的偶数下标项保留原值，对奇数下标项取相反数。Richman 提问，对于每个正奇模数，这样得到的整数项的余数是否由下标在同一模数下的余数决定。",
+      "statement": "设 $a\\colon\\mathbb{N}_0\\to\\mathbb{N}_0$ 为 OEIS A053871 的错排匹配数列。初值为 $a(0)=1$、$a(1)=0$，递推式 $a(k+2)=2(k+1)\\bigl(a(k+1)+a(k)\\bigr)$ 对每个 $k\\ge 0$ 成立。证明对任意正奇整数 $q$ 和任意非负整数 $m,n$，若 $m\\equiv n\\pmod q$，则下列整数同余式成立。\n\n$$(-1)^m a(m)\\equiv (-1)^n a(n)\\pmod q.$$",
+      "title": "Richman 的错排匹配数带符号同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-164609-3EF1-RichmanA053871SignedCongruence",
+  "review_scope": {
+    "boundary_cases": "Index zero and index one have separate initial values. Oddness admits modulus one and excludes modulus zero. There is no upper limit on the modulus or either index.",
+    "correspondence": {
+      "conclusion": "The signed values have the same integer residue under the same modulus, using the parity of each individual index to determine its sign.",
+      "correspondence": "The two base cases, the reindexed recurrence, the universal quantifiers, the two premises, and the integer consequent match the frozen manuscript and Lean declaration.",
+      "definitions": "The OEIS heading and offset identify the sequence from its two initial values and second order recurrence. The Lean definition expresses the same recurrence at an index two greater than a natural parameter.",
+      "hypotheses": "Both indices are nonnegative. The modulus is positive and odd, and the indices must have the same remainder modulo that modulus.",
+      "reviewer": "site-review-S5zf-2xiFj-sCDHkyn9KaQzxlF3IuG99DFIy4Cj_qLs",
+      "scope": "The target covers the whole signed congruence conjecture posed by Harry Richman. The same OEIS entry separately records Gladkovskii’s conjecture about an ordinary generating function.",
+      "source_statement": "The dated conjecture in the formula section of the OEIS entry asks whether the signed deranged matching terms are congruent whenever their indices are congruent modulo an odd modulus."
+    },
+    "dependencies": "The target imports Mathlib and defines its own sequence. The fixed Trureturing declaration is used in the solution file to prove the target after identifying the two sequences by their equations.",
+    "domains": "Lean uses natural numbers for the sequence, the two indices, and the modulus under an oddness premise. The signed values and consequent congruence are over the integers.",
+    "nonvacuity": "Modulus three is positive and odd, and indices zero and three are distinct and congruent under that modulus. The sequence and the signed terms are defined for both indices.",
+    "preparer": "site-publication-3e3c348c217c6801cf168650b382ae8bc2566b3f",
+    "reviewer": "site-review-S5zf-2xiFj-sCDHkyn9KaQzxlF3IuG99DFIy4Cj_qLs",
+    "source_sha256": "6eef2eac442ebad31710c63eaca62bc44377fa43376782d39d697601a3356301",
+    "target_digest": "fa94941e45457656783c2590e9e6dcb7b0e0c2aff28b06e66389cca4da6e2357"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Harry Richman"
+    ],
+    "locator": "OEIS A053871, FORMULA, Harry Richman’s signed congruence conjecture dated 29 August 2023. The entry heading gives the recurrence and OFFSET gives the starting index 0.",
+    "path": "README.md",
+    "prior_credit": "Harry Richman posed the conjecture in 2023. Ahaan Kallat’s dated OEIS comment credits his Theorem 59 with proving it. The fixed Trureturing declaration also supplies a Lean proof of the full statement.",
+    "revision": "3e3c348c217c6801cf168650b382ae8bc2566b3f",
+    "sha256": "6eef2eac442ebad31710c63eaca62bc44377fa43376782d39d697601a3356301"
+  },
+  "source_digest": "6eef2eac442ebad31710c63eaca62bc44377fa43376782d39d697601a3356301",
+  "sources": {
+    "README.md": {
+      "sha256": "6eef2eac442ebad31710c63eaca62bc44377fa43376782d39d697601a3356301"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Nat\n\n/-- The deranged-matching sequence OEIS A053871. -/\ndef a053871 : ℕ → ℕ\n  | 0 => 1\n  | 1 => 0\n  | n + 2 => 2 * (n + 1) * (a053871 (n + 1) + a053871 n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ q m n : ℕ, Odd q → m ≡ n [MOD q] →\n    (-1 : ℤ) ^ m * (a053871 m : ℤ) ≡ (-1 : ℤ) ^ n * (a053871 n : ℤ) [ZMOD q]\n",
+    "state": "preparing",
+    "target_digest": "fa94941e45457656783c2590e9e6dcb7b0e0c2aff28b06e66389cca4da6e2357"
+  },
+  "target_id": "proposition"
+}
