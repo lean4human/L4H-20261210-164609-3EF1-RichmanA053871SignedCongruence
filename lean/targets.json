@@ -24,6 +24,30 @@
           "value": "按下标的奇偶性给每个错排匹配数加上符号后，对于任意正奇模数，该项的余数完全由其下标在同一模数下的余数决定。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero and index one have separate initial values. Oddness admits modulus one and excludes modulus zero. There is no upper limit on the modulus or either index.",
+        "correspondence": {
+          "conclusion": "The signed values have the same integer residue under the same modulus, using the parity of each individual index to determine its sign.",
+          "correspondence": "The two base cases, the reindexed recurrence, the universal quantifiers, the two premises, and the integer consequent match the frozen manuscript and Lean declaration.",
+          "definitions": "The OEIS heading and offset identify the sequence from its two initial values and second order recurrence. The Lean definition expresses the same recurrence at an index two greater than a natural parameter.",
+          "hypotheses": "Both indices are nonnegative. The modulus is positive and odd, and the indices must have the same remainder modulo that modulus.",
+          "reviewer": "site-review-S5zf-2xiFj-sCDHkyn9KaQzxlF3IuG99DFIy4Cj_qLs",
+          "scope": "The target covers the whole signed congruence conjecture posed by Harry Richman. The same OEIS entry separately records Gladkovskii’s conjecture about an ordinary generating function.",
+          "source_statement": "The dated conjecture in the formula section of the OEIS entry asks whether the signed deranged matching terms are congruent whenever their indices are congruent modulo an odd modulus."
+        },
+        "dependencies": "The target imports Mathlib and defines its own sequence. The fixed Trureturing declaration is used in the solution file to prove the target after identifying the two sequences by their equations.",
+        "domains": "Lean uses natural numbers for the sequence, the two indices, and the modulus under an oddness premise. The signed values and consequent congruence are over the integers.",
+        "evidence": {
+          "audit_sha256": "4d7b3ff8d3305fab2f16692d2e0d2df50a0e138d4f6babb5546996ce8b081de9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9c26ea95c490ff7de1eebca760d58d76ebe9fe330690d0e0866782055cc59a80"
+        },
+        "nonvacuity": "Modulus three is positive and odd, and indices zero and three are distinct and congruent under that modulus. The sequence and the signed terms are defined for both indices.",
+        "preparer": "site-publication-3e3c348c217c6801cf168650b382ae8bc2566b3f",
+        "reviewer": "site-review-S5zf-2xiFj-sCDHkyn9KaQzxlF3IuG99DFIy4Cj_qLs",
+        "source_sha256": "6eef2eac442ebad31710c63eaca62bc44377fa43376782d39d697601a3356301",
+        "target_digest": "fa94941e45457656783c2590e9e6dcb7b0e0c2aff28b06e66389cca4da6e2357"
+      },
       "source": {
         "authors": [
           "Harry Richman"
@@ -34,7 +58,7 @@
         "revision": "3e3c348c217c6801cf168650b382ae8bc2566b3f",
         "sha256": "6eef2eac442ebad31710c63eaca62bc44377fa43376782d39d697601a3356301"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fa94941e45457656783c2590e9e6dcb7b0e0c2aff28b06e66389cca4da6e2357"
     }
   }
