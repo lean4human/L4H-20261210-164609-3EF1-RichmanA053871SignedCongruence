@@ -16,12 +16,12 @@
         "en": {
           "statement": "Let $a\\colon\\mathbb{N}_0\\to\\mathbb{N}_0$ be the deranged matching sequence OEIS A053871, with $a(0)=1$, $a(1)=0$, and $a(k+2)=2(k+1)\\bigl(a(k+1)+a(k)\\bigr)$ for every $k\\ge 0$. Prove that, for every positive odd integer $q$ and all nonnegative integers $m,n$ with $m\\equiv n\\pmod q$, the following congruence holds in the integers.\n\n$$(-1)^m a(m)\\equiv (-1)^n a(n)\\pmod q.$$",
           "title": "Richman’s signed congruence conjecture for deranged matching numbers",
-          "value": "After multiplication by $(-1)^n$, the residue of the deranged matching number $a(n)$ modulo any odd $q$ is determined by the residue of its index $n$."
+          "value": "After assigning a sign according to the parity of the index, the residue of each deranged matching number modulo any positive odd integer is determined by the residue of its index modulo that integer."
         },
         "zh": {
           "statement": "设 $a\\colon\\mathbb{N}_0\\to\\mathbb{N}_0$ 为 OEIS A053871 的错排匹配数列。初值为 $a(0)=1$、$a(1)=0$，递推式 $a(k+2)=2(k+1)\\bigl(a(k+1)+a(k)\\bigr)$ 对每个 $k\\ge 0$ 成立。证明对任意正奇整数 $q$ 和任意非负整数 $m,n$，若 $m\\equiv n\\pmod q$，则下列整数同余式成立。\n\n$$(-1)^m a(m)\\equiv (-1)^n a(n)\\pmod q.$$",
           "title": "Richman 的错排匹配数带符号同余猜想",
-          "value": "错排匹配数 $a(n)$ 乘以 $(-1)^n$ 后，模任意正奇整数 $q$ 的余数完全由下标 $n$ 模 $q$ 的余数决定。"
+          "value": "按下标的奇偶性给每个错排匹配数加上符号后，对于任意正奇模数，该项的余数完全由其下标在同一模数下的余数决定。"
         }
       },
       "source": {
@@ -31,8 +31,8 @@
         "locator": "OEIS A053871, FORMULA, Harry Richman’s signed congruence conjecture dated 29 August 2023. The entry heading gives the recurrence and OFFSET gives the starting index 0.",
         "path": "README.md",
         "prior_credit": "Harry Richman posed the conjecture in 2023. Ahaan Kallat’s dated OEIS comment credits his Theorem 59 with proving it. The fixed Trureturing declaration also supplies a Lean proof of the full statement.",
-        "revision": "c870b2ba1d401da6dac2ea9ffbfb1359a44aa540",
-        "sha256": "a1ccc2f1e4c9a3798f1d8af02d37cb75e55e0af3bd728785462f6ac88ed89c38"
+        "revision": "3e3c348c217c6801cf168650b382ae8bc2566b3f",
+        "sha256": "6eef2eac442ebad31710c63eaca62bc44377fa43376782d39d697601a3356301"
       },
       "state": "preparing",
       "target_digest": "fa94941e45457656783c2590e9e6dcb7b0e0c2aff28b06e66389cca4da6e2357"
